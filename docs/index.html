@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebuttal Dojo: precedent-grounded rebuttal verification</title>
-<meta name="description" content="Rehearse your rebuttal before the reviewers read it. Real precedents from 24,287 accepted papers, verification of every concern, and simulated reviewers.">
+<meta name="description" content="Rehearse your rebuttal before the reviewers read it, with real precedents from 24,287 accepted papers.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rebuttal Dojo">
 <meta property="og:description" content="Rehearse your rebuttal before the reviewers read it.">
@@ -12,188 +12,262 @@
 <meta property="og:image" content="https://kevinkexu.github.io/rebuttal-dojo/assets/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#141726;--sub:#525B72;--mute:#7C859C;--line:#E6E8F0;--acc:#5B4CE6;--acc-d:#4A3CD1;--blue:#3B6CF6;--card:#fff;color-scheme:light}
+:root{--ink:#1c1b19;--mut:#66635c;--rule:#dedbd3;--tint:#f7f6f2;--open:#b2402c;--done:#2c6a51;
+  --serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6;font-size:15px;
-  background:#F7F8FC radial-gradient(70% 520px at 50% 0,#E8EAFF 0,rgba(247,248,252,0) 100%) no-repeat;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-a{color:var(--acc);text-decoration:none}
-main{max-width:1008px;margin:0 auto;padding:0 24px}
-header{text-align:center;padding:56px 0 32px}
-header img{width:72px;height:72px;border-radius:18px;box-shadow:0 10px 28px rgba(59,108,246,.28)}
-h1{font-size:46px;line-height:1.15;letter-spacing:-.025em;margin-top:18px}
-.title{font-size:20px;color:var(--sub);max-width:640px;margin:10px auto 0;line-height:1.45;text-wrap:balance}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-size:14.5px;font-weight:600;background:#fff;border:1px solid #DCE0EC;color:var(--ink);transition:transform .15s,box-shadow .15s}
-a.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(20,23,38,.09)}
-.btn svg{width:17px;height:17px;flex:none}
-.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 4px 14px rgba(91,76,230,.28)}
-a.btn.primary:hover{background:var(--acc-d)}
-.btn.soon{background:rgba(20,23,38,.02);border:1px dashed #C4CADA;color:var(--mute)}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
-figure{margin:0 auto}
-.frame{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 24px 60px rgba(40,40,110,.12)}
-video{display:block;width:100%;aspect-ratio:16/10;border-radius:12px;background:#EEF0F8;cursor:pointer}
-figcaption{text-align:center;font-size:13px;color:var(--mute);margin-top:12px}
-.lead{text-align:center;font-size:19px;line-height:1.65;max-width:760px;margin:48px auto 0;color:#2B3046;text-wrap:pretty}
-.lead b{color:var(--ink);white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 12px rgba(20,23,38,.04);padding:24px}
-.stat{text-align:center}
-.stat strong{display:block;font-size:32px;line-height:1.2;color:var(--acc);letter-spacing:-.02em}
-.stat span{font-size:13.5px;color:var(--sub)}
-section{margin-top:72px}
-h2{font-size:26px;letter-spacing:-.015em;text-align:center;line-height:1.3}
-.h2sub{text-align:center;color:var(--sub);margin-top:6px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;list-style:none}
-.steps li{display:flex;flex-direction:column;position:relative;padding:22px 14px}
-.steps .n{font-size:13px;font-weight:700;color:var(--acc)}
-.steps h3{font-size:16px;line-height:1.35;margin:6px 0 8px;min-height:2.7em}
-.steps p{font-size:14px;color:var(--sub);line-height:1.55}
-.pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:16px}
-.pill{font-size:11px;font-weight:600;border-radius:999px;padding:2px 7px;background:#EEF0F7;color:#475069}
-.ok{background:#E2F5EB;color:#166534}.part{background:#EDE9FE;color:#4A3CD1}.no{background:#FDECD8;color:#92400E}
-.evals{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.evals h3{font-size:16px}
-.evals .m{font-size:13px;color:var(--mute);margin-bottom:6px}
-.group{margin-top:18px}
-.group h4{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
-.bar{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:10px;font-size:13px;margin-top:5px;color:var(--sub)}
-.bar i{display:block;height:10px;border-radius:99px;background:#EEF0F6;position:relative}
-.bar i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:99px;background:#C3CBDB}
-.bar b{text-align:right;font-weight:600}
-.bar.us{color:var(--ink);font-weight:600}.bar.us i::after{background:linear-gradient(90deg,var(--blue),var(--acc))}.bar.us b{color:var(--acc);font-weight:700}
-.own{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
-.stats>*,.evals>*,.own>*,.steps>*{min-width:0}
-.own h3{font-size:16px;margin-bottom:6px}
-.own p{font-size:14px;color:var(--sub)}
-pre{background:#171A2E;color:#E7E9F5;border-radius:12px;padding:16px 18px;overflow-x:auto;font:12.5px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:14px}
-footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 44px;text-align:center;font-size:13px;color:var(--mute)}
-footer p+p{margin-top:8px}
-@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps h3{min-height:0}}
-@media (max-width:680px){
-  main{padding:0 16px}header{padding:36px 0 24px}h1{font-size:34px}.title{font-size:16.5px}
-  .stats,.evals,.own{grid-template-columns:1fr}.stats{gap:10px}.stat{padding:16px}.stat strong{font-size:28px}
-  .lead{font-size:16.5px;margin-top:32px}section{margin-top:52px}h2{font-size:22px}.card{padding:20px}
-  .frame{padding:3px;border-radius:12px}video{border-radius:9px}
-  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font:17.5px/1.65 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:underline;text-decoration-color:#bdb9ae;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--ink)}
+
+header{text-align:center;padding:40px 20px 30px}
+h1{font-size:44px;font-weight:600;line-height:1.15;letter-spacing:-.012em}
+.sub{font-size:20px;line-height:1.45;margin:12px auto 0;max-width:620px;text-wrap:balance}
+.links{margin-top:16px;font:14.5px/2 var(--sans);display:flex;flex-wrap:wrap;justify-content:center;column-gap:26px}
+.links span{color:var(--mut)}
+.when{font:13px/1.6 var(--sans);color:var(--mut);margin:4px 0 0}
+
+.page{display:grid;grid-template-columns:180px minmax(0,660px) 220px;column-gap:40px;justify-content:center;padding:0 24px}
+nav{grid-column:1;grid-row:1 / span 20;font:13.5px/1.45 var(--sans)}
+nav ol{position:sticky;top:36px;list-style:none}
+nav li{margin-bottom:12px}
+nav a{text-decoration:none;color:var(--mut);position:relative;display:inline-block}
+nav a.on,nav a:hover{color:var(--ink)}
+nav a.on::before{content:"•";position:absolute;left:-13px}
+.col{grid-column:2;min-width:0}
+.aside{grid-column:3;font-size:14px;line-height:1.55;color:var(--mut);padding-top:8px;align-self:start}
+p{margin-bottom:18px;text-wrap:pretty}
+h2{font-size:24px;font-weight:600;line-height:1.3;margin:60px 0 18px}
+b{font-weight:600}
+
+/* the marked-up review */
+.mark{grid-column:2 / span 2;display:grid;grid-template-columns:minmax(0,660px) 220px;column-gap:40px;scroll-margin-top:24px}
+.sheet{grid-column:1;min-width:0}
+.label{font:12px/1.4 var(--sans);letter-spacing:.01em;color:var(--mut);margin-bottom:8px}
+.text{font-size:18px;line-height:1.72}
+.c{cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--faint);transition:background-color .15s}
+.open{--k:var(--open);--faint:#b2402c73;--w:#b2402c14}.done{--k:var(--done);--faint:#2c6a5173;--w:#2c6a5114}
+.c:hover{background:var(--w);text-decoration-color:var(--k)}
+.c.on{background:var(--w);text-decoration-color:var(--k);text-decoration-thickness:2px}
+.c:focus-visible,.cue:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+sup{font:600 11px/0 var(--sans);color:var(--k);margin-left:1px}
+.margin{grid-column:2;position:relative}
+.cue{position:absolute;left:0;font:italic 15px/1.4 var(--serif);color:var(--k);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.cue.on{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.draft{margin-top:26px}
+.draft .text{color:#37352f}
+.answer{text-decoration:underline;text-decoration-color:#2c6a5173;text-decoration-thickness:1px;text-underline-offset:4px}
+.note{margin-top:6px;scroll-margin:16px;border-block:1px solid var(--rule);padding:16px 0 2px;font-size:16.5px;line-height:1.6}
+.note h3{font:italic 400 19px/1.35 var(--serif);color:var(--k);margin-bottom:12px}
+.note p{margin-bottom:14px}
+.note .label{display:block;margin-bottom:3px}
+.note i{display:block;color:var(--mut)}
+.note .src{font:13px/1.5 var(--sans);color:var(--mut)}
+.verdict{margin-top:22px;font-size:16px;line-height:1.6;color:var(--mut);font-style:italic}
+.how{margin-top:14px;font:13px/1.5 var(--sans);color:var(--mut)}
+
+figure{margin:34px 0 10px}
+video{display:block;width:100%;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:2px;background:var(--tint);cursor:pointer}
+figcaption,caption{font-size:14.5px;line-height:1.5;color:var(--mut);text-align:left;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4;font-variant-numeric:tabular-nums;margin:8px 0 10px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+caption{caption-side:bottom;padding-top:10px}
+th,td{padding:6px 0;text-align:right;font-weight:400}
+th:first-child,td:first-child{text-align:left}
+thead th{font:500 12.5px/1.4 var(--sans);border-bottom:1px solid var(--ink);padding:9px 0}
+tbody tr.group td{font-style:italic;padding-top:12px;border-top:1px solid var(--rule)}
+tbody tr.group:first-child td{border-top:0}
+td+td,th+th{width:19%}
+pre{background:var(--tint);padding:16px 18px;overflow-x:auto;font:12.5px/1.9 var(--mono);margin-bottom:18px}
+footer{grid-column:2;border-top:1px solid var(--rule);margin-top:56px;padding:22px 0 64px;font-size:14.5px;line-height:1.6;color:var(--mut)}
+footer p{margin-bottom:8px}
+
+@media (max-width:1180px){
+  .page{grid-template-columns:minmax(0,660px) 190px;column-gap:36px}
+  nav{display:none}.col,footer{grid-column:1}.aside{grid-column:2}
+  .mark{grid-column:1 / span 2;grid-template-columns:minmax(0,660px) 190px;column-gap:36px}
 }
-@media (max-width:480px){.steps{grid-template-columns:1fr}.links{gap:8px}.btn{height:42px;padding:0 12px;font-size:13.5px;gap:6px}.links .primary{width:100%;justify-content:center}.bar{grid-template-columns:104px 1fr 36px}}
+@media (max-width:900px){
+  .page{display:block;max-width:700px;margin:0 auto;padding:0 20px}
+  .mark{display:block}.margin{display:none}
+  .aside{border-left:2px solid var(--rule);padding:0 0 0 14px;margin:0 0 20px!important}
+}
+@media (max-width:560px){
+  body{font-size:16.5px}header{padding:48px 20px 36px}h1{font-size:34px}.sub{font-size:17.5px}.links{column-gap:18px}
+  h2{font-size:21px;margin-top:46px}.text{font-size:16.5px}.note{font-size:15.5px}
+  table{font-size:14.5px}pre{font-size:11.5px}
+}
 </style>
 </head>
 <body>
-<main>
 
 <header>
-  <img src="assets/logo.png" alt="">
   <h1>Rebuttal Dojo</h1>
-  <p class="title">An interactive agentic system for precedent-grounded rebuttal verification</p>
-  <nav class="links" aria-label="Project links">
-    <a class="btn primary" href="https://xxxxxxk-rebuttal-dojo.hf.space">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.7-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8Z"/></svg>
-      Try the live demo</a>
-    <a class="btn" href="https://github.com/kevinkexu/rebuttal-dojo">
-      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-      Code</a>
-    <a class="btn" href="https://huggingface.co/datasets/xxxxxxk/rebuttal-dojo">🤗 Dataset</a>
-    <span class="btn soon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
-      Paper (coming soon)</span>
-  </nav>
-  <p class="note">The demo runs on Hugging Face Spaces with your own OpenRouter key.</p>
+  <p class="sub">An interactive agentic system for precedent-grounded rebuttal verification</p>
+  <p class="links">
+    <a href="https://xxxxxxk-rebuttal-dojo.hf.space">Live demo</a>
+    <a href="https://github.com/kevinkexu/rebuttal-dojo">Code</a>
+    <a href="https://huggingface.co/datasets/xxxxxxk/rebuttal-dojo">Dataset</a>
+    <span>Paper, coming soon</span>
+  </p>
+  <p class="when">December 2026. The live demo runs on your own OpenRouter key.</p>
 </header>
 
-<figure>
-  <div class="frame"><video id="demo" src="assets/demo.mp4" poster="assets/poster.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of Rebuttal Dojo analysing a sample review and draft"></video></div>
-  <figcaption>A recorded run on a sample review, slightly sped up.</figcaption>
-</figure>
+<div class="page">
+<nav aria-label="Contents">
+  <ol>
+    <li><a href="#review">A marked-up review</a></li>
+    <li><a href="#why">Why precedent</a></li>
+    <li><a href="#how">How a draft is checked</a></li>
+    <li><a href="#evaluation">Evaluation</a></li>
+    <li><a href="#local">Running it yourself</a></li>
+  </ol>
+</nav>
 
-<p class="lead">Rehearse your rebuttal before the reviewers read it. Paste a review and your draft reply, and see how authors of accepted papers answered the same concerns, what your draft still misses, and how reviewers may react. <b>It never writes the reply for you.</b></p>
+<section class="mark" id="review" aria-label="A sample review marked up by Rebuttal Dojo">
+  <div class="sheet">
+    <div class="label">The review. <span class="done" style="color:var(--done)">Green is answered</span>, <span class="open" style="color:var(--open)">red is still open</span>.</div>
+    <p class="text" id="rtext">The paper proposes a retrieval-augmented agent for tool use and reports gains on three benchmarks. However, <span class="c done" tabindex="0" role="button">the comparison omits recent strong baselines such as ReAct with self-consistency and the fine-tuned variants from prior work, so it is hard to tell whether the improvement comes from the method or from the stronger backbone</span><sup class="done">1</sup>. <span class="c open" tabindex="0" role="button">The ablation does not isolate the retrieval depth k</span><sup class="open">2</sup>, and <span class="c open" tabindex="0" role="button">the reported gain of 0.8 points on the main benchmark is within the variance across seeds</span><sup class="open">3</sup>. Finally, <span class="c open" tabindex="0" role="button">the notation in Section 3 is hard to follow: the symbols for the memory state and the query are reused with different meanings, and Table 2 does not say which numbers are averages</span><sup class="open">4</sup>.</p>
+    <div class="note open" id="note" aria-live="polite"></div>
+    <div class="draft">
+      <div class="label">The draft reply</div>
+      <p class="text" id="dtext">We thank the reviewer. <span class="answer">We have added the requested baselines: ReAct with self-consistency reaches 61.2 and the fine-tuned variant 63.5, versus 65.1 for our method under the same backbone.</span><sup class="done">1</sup> We will also fix the notation in Section 3 by renaming the memory state symbol, and we will state in the Table 2 caption that all numbers are averages over three runs.</p>
+    </div>
+    <p class="verdict">Simulated review of this draft: the rigor reviewer holds, while the responsiveness and contribution reviewers soften. The meta-reviewer writes, “The rebuttal adds the requested baselines and commits to notation and table fixes, but still lacks a statistical test or variance analysis to show the 0.8-point gain exceeds seed noise.”</p>
+    <p class="how">A sample review and draft, with the output of one recorded run on DeepSeek-V4.1-Flash. Click an underlined concern.</p>
+  </div>
+  <div class="margin" id="margin"></div>
+</section>
 
-<div class="stats">
-  <div class="card stat"><strong>365,776</strong><span>precedents from 24,287 accepted papers</span></div>
-  <div class="card stat"><strong>~9 s</strong><span>for a full analysis with DeepSeek-V4.1-Flash</span></div>
-  <div class="card stat"><strong>~0.1¢</strong><span>of API cost per analysis</span></div>
+<div class="col">
+  <h2 id="why">Why precedent</h2>
+  <p>A rebuttal is written once, under a tight deadline, usually without knowing how reviewers reacted when other authors answered the same concern. Those exchanges are public on OpenReview, but they are hard to search by the one concern in front of you.</p>
+</div>
+<aside class="aside" style="margin-top:104px">The corpus holds 365,776 concern and reply records from 24,287 accepted papers at ICLR 2023–2025, ICML 2025 and NeurIPS 2023–2025.</aside>
+<div class="col">
+  <p>Rebuttal Dojo lets you rehearse the reply before the reviewers read it. Paste a review and your draft, and it finds how authors of accepted papers answered similar concerns, shows whether their reviewers then raised the score, and marks what your draft has not answered yet. <b>It never writes the reply for you.</b></p>
+
+  <h2 id="how">How a draft is checked</h2>
+  <p><b>Concern Extraction.</b> The review is decomposed into atomic concerns, each tied to the exact words that state it.</p>
+  <p><b>Precedent Retrieval.</b> Sparse and dense search over the corpus return five precedents per concern, each with the authors’ reply, the reviewer’s reaction and a link to the discussion.</p>
+  <p><b>Response Verification.</b> For every concern, a verifier lists what the reviewer asks for, looks for the passage of the draft that answers it, and names what is still missing.</p>
+  <p><b>Multi-Agent Review Simulation.</b> Reviewer agents that weigh rigor, responsiveness and contribution react to the draft, and a meta-reviewer sums up. They are there to rehearse against, not to predict a decision.</p>
+
+  <figure>
+    <video id="demo" src="assets/demo.mp4" poster="assets/poster.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of the web app analysing the sample review"></video>
+    <figcaption>Figure 1. The web app on the sample review above, recorded and slightly sped up.</figcaption>
+  </figure>
 </div>
 
-<section>
-  <h2>How it works</h2>
-  <p class="h2sub">Four stages, from a raw review to the gaps in your reply.</p>
-  <ol class="steps">
-    <li class="card"><span class="n">01</span><h3>Concern Extraction</h3><p>Splits the review into separate concerns and highlights each one in the text.</p>
-      <div class="pills"><span class="pill">Missing ablation</span><span class="pill">Clarity</span></div></li>
-    <li class="card"><span class="n">02</span><h3>Precedent Retrieval</h3><p>Finds how authors answered a similar concern, and whether the reviewer then raised the score.</p>
-      <div class="pills"><span class="pill ok">Score raised</span><span class="pill">NeurIPS 2023</span></div></li>
-    <li class="card"><span class="n">03</span><h3>Response Verification</h3><p>Checks your draft concern by concern and names what is still missing.</p>
-      <div class="pills"><span class="pill ok">Addressed</span><span class="pill part">Partial</span><span class="pill no">Unaddressed</span></div></li>
-    <li class="card"><span class="n">04</span><h3>Multi-Agent Review Simulation</h3><p>Rigor, responsiveness and contribution reviewers react to your draft, and a meta-reviewer sums up.</p>
-      <div class="pills"><span class="pill no">Hold</span><span class="pill ok">Soften</span></div></li>
-  </ol>
-</section>
+<div class="col">
+  <h2 id="evaluation">Evaluation</h2>
+  <p>We test on reviews from ICLR 2026 and NeurIPS 2026, newer than every precedent in the corpus.</p>
+  <table>
+    <caption>Table 1. Retrieval is scored by nDCG@5 and verification by accuracy on 2,153 concerns. All values are in percent.</caption>
+    <thead><tr><th></th><th>ICLR 2026</th><th>NeurIPS 2026</th></tr></thead>
+    <tbody>
+      <tr class="group"><td colspan="3">Precedent retrieval</td></tr>
+      <tr><td>BM25</td><td>66.7</td><td>66.9</td></tr>
+      <tr><td>BGE-M3</td><td>72.4</td><td>70.7</td></tr>
+      <tr><td><b>Rebuttal Dojo</b></td><td><b>75.5</b></td><td><b>75.2</b></td></tr>
+      <tr class="group"><td colspan="3">Response verification</td></tr>
+      <tr><td>Direct prompting, zero-shot</td><td>73.6</td><td>74.8</td></tr>
+      <tr><td>Direct prompting, 3-shot</td><td>72.6</td><td>72.6</td></tr>
+      <tr><td><b>Rebuttal Dojo</b></td><td><b>75.2</b></td><td><b>76.0</b></td></tr>
+    </tbody>
+  </table>
+</div>
+<aside class="aside" style="margin-top:112px">A full analysis takes about 9 seconds and costs about a tenth of a US cent with DeepSeek-V4.1-Flash.</aside>
 
-<section>
-  <h2>Evaluation</h2>
-  <p class="h2sub">Time-split test sets from ICLR 2026 and NeurIPS 2026, newer than every precedent in the corpus.</p>
-  <div class="evals">
-    <div class="card">
-      <h3>Precedent retrieval</h3><p class="m">nDCG@5, higher is better</p>
-      <div class="group"><h4>ICLR 2026</h4>
-        <div class="bar us"><span>Rebuttal Dojo</span><i style="--w:75.5%"></i><b>75.5</b></div>
-        <div class="bar"><span>BGE-M3</span><i style="--w:72.4%"></i><b>72.4</b></div>
-        <div class="bar"><span>BM25</span><i style="--w:66.7%"></i><b>66.7</b></div>
-      </div>
-      <div class="group"><h4>NeurIPS 2026</h4>
-        <div class="bar us"><span>Rebuttal Dojo</span><i style="--w:75.2%"></i><b>75.2</b></div>
-        <div class="bar"><span>BGE-M3</span><i style="--w:70.7%"></i><b>70.7</b></div>
-        <div class="bar"><span>BM25</span><i style="--w:66.9%"></i><b>66.9</b></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Response verification</h3><p class="m">Accuracy on 2,153 concerns, in percent</p>
-      <div class="group"><h4>ICLR 2026</h4>
-        <div class="bar us"><span>Rebuttal Dojo</span><i style="--w:75.2%"></i><b>75.2</b></div>
-        <div class="bar"><span>Direct question</span><i style="--w:73.6%"></i><b>73.6</b></div>
-        <div class="bar"><span>With 3 examples</span><i style="--w:72.6%"></i><b>72.6</b></div>
-      </div>
-      <div class="group"><h4>NeurIPS 2026</h4>
-        <div class="bar us"><span>Rebuttal Dojo</span><i style="--w:76.0%"></i><b>76.0</b></div>
-        <div class="bar"><span>Direct question</span><i style="--w:74.8%"></i><b>74.8</b></div>
-        <div class="bar"><span>With 3 examples</span><i style="--w:72.6%"></i><b>72.6</b></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Your model, your data</h2>
-  <div class="own">
-    <div class="card">
-      <h3>Any OpenAI-compatible endpoint</h3>
-      <p>Use OpenAI, OpenRouter, vLLM, SGLang, Ollama or LM Studio. Run it on your own machine with a local model and your review never leaves it.</p>
-      <p style="margin-top:10px">Each stage is a replaceable module, so you can drop in your own retriever or verifier.</p>
-    </div>
-    <div class="card">
-      <h3>Run it yourself</h3>
-<pre>git clone https://github.com/kevinkexu/rebuttal-dojo
+<div class="col">
+  <h2 id="local">Running it yourself</h2>
+  <p>Every model is reached through the OpenAI chat-completions format, so OpenAI, OpenRouter, vLLM, SGLang, Ollama and LM Studio all work. With a local model, your review never leaves your machine. Each stage is a module you can replace.</p>
+<pre>git clone https://github.com/kevinkexu/rebuttal-dojo.git
 cd rebuttal-dojo
-pip install -r requirements.txt</pre>
-      <p style="margin-top:12px"><a href="https://github.com/kevinkexu/rebuttal-dojo#run-it-yourself">Full setup in the README →</a></p>
-    </div>
-  </div>
-</section>
+pip install -r requirements.txt
+hf download xxxxxxk/rebuttal-dojo --repo-type dataset --local-dir exp
+python dojo/retr_server.py --port 8765 &amp;
+cp dojo/presets.example.json dojo/presets.json
+export OPENROUTER_API_KEY=...
+RD_RETR_URL=http://127.0.0.1:8765 python dojo/server.py --port 8501</pre>
+  <p>Then open localhost:8501. The <a href="https://github.com/kevinkexu/rebuttal-dojo#run-it-yourself">README</a> covers running without a GPU and using other models.</p>
+</div>
 
 <footer>
-  <p>Precedents come from public OpenReview discussions of accepted papers at ICLR 2023–2025, ICML 2025 and NeurIPS 2023–2025.</p>
-  <p>Simulated reactions are a rehearsal, not a prediction of your reviewers' decision.</p>
-  <p>Code under the MIT license. Data under CC BY 4.0.</p>
+  <p>Precedents come from public OpenReview discussions of accepted papers. Check your venue’s policy before sending review text to a model provider.</p>
+  <p>Code under the MIT license, data under CC BY 4.0.</p>
 </footer>
+</div>
 
-</main>
 <script>
+// One recorded run: for each concern, the verdict, what the draft lacks or where it answers, and one retrieved precedent.
+const C = [
+  {k:"done", cue:"answered", head:"1. Missing baselines: answered", first:"Where the draft answers it",
+   text:"“We have added the requested baselines: ReAct with self-consistency reaches 61.2 and the fine-tuned variant 63.5, versus 65.1 for our method under the same backbone.”",
+   concern:"Gains may come from the FAENet backbone rather than the method; comparison with the EGNN backbone used by baselines is needed.",
+   reply:"A matched 2.2M-parameter CSPNet ablation on MP20 gave 98.84 validity and 81.33 U.N. versus 99.47 and 83.40 for SGEquiDiff, showing any periodic-translation-invariant backbone suffices.",
+   venue:"NeurIPS 2025", out:"The reviewer raised the score.", id:"NWP8KYKC0c"},
+  {k:"open", cue:"still open", head:"2. Missing ablation: still open", first:"What the draft lacks",
+   text:"The draft never reports any k-sweep or ablation isolating retrieval depth, so the effect of k remains unaddressed.",
+   concern:"An ablation on the effect of top-k in the sparse gate is missing.",
+   reply:"New table shows top-1 gives VOC Recall 22.42 versus top-2 39.04 and top-3 38.57, since top-3’s third weight is tiny; table promised for final version.",
+   venue:"ICLR 2024", out:"No reply from the reviewer is on record.", id:"rTDyN8yajn"},
+  {k:"open", cue:"still open", head:"3. Significance: still open", first:"What the draft lacks",
+   text:"The draft gives no variance, seed counts, or significance test to show the 0.8-point gain exceeds seed noise.",
+   concern:"Only three seeds without confidence intervals, so claimed gains may not be statistically significant.",
+   reply:"Added three more seeds with intervals (Cheetah-Dir 1189.4±41.5 vs LILAC 757.7±94.9; Cheetah-Vel −97.8±2.8 vs −154.6±2.5) and promised more seeds in the final version.",
+   venue:"NeurIPS 2025", out:"The reviewer raised the score.", id:"MmjW4VGKbh"},
+  {k:"open", cue:"still open", head:"4. Clarity: still open", first:"What the draft lacks",
+   text:"The draft only promises to rename the memory symbol and caption Table 2, without clarifying the query symbol reuse or providing a notation table.",
+   concern:"Presentation compromised by typos and inconsistent notation in Section 3; symbols redefined and NS-Pooling introduced but unused.",
+   reply:"Apologized and rewrote Equations 2–5 with explicit time indices and consistent symbols, defined the final-layer and pooled representations, and committed to thorough proofreading.",
+   venue:"NeurIPS 2025", out:"The reviewer raised the score.", id:"0dp90Bq8r8"}
+];
+const note = document.getElementById('note'), margin = document.getElementById('margin');
+const spans = [...document.querySelectorAll('.c')];
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+const cues = C.map((c, i) => {
+  const b = el('button', 'cue ' + c.k, (i + 1) + '  ' + c.cue); b.onclick = () => show(i, true);
+  margin.appendChild(b); return b;
+});
+function show(i, user) {
+  const c = C[i];
+  note.className = 'note ' + c.k;
+  const p1 = el('p'); p1.append(el('span', 'label', c.first), c.text);
+  const p2 = el('p'); p2.append(el('span', 'label', 'How another paper answered a similar concern'), el('i', '', c.concern), c.reply);
+  const p3 = el('p', 'src'); const a = el('a', '', 'Read the discussion on OpenReview'); a.href = 'https://openreview.net/forum?id=' + c.id;
+  p3.append(c.venue + ', summarised. ' + c.out + ' ', a);
+  note.replaceChildren(el('h3', '', c.head), p1, p2, p3);
+  spans.forEach((s, j) => s.classList.toggle('on', j === i));
+  cues.forEach((s, j) => s.classList.toggle('on', j === i));
+  if (user) note.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function place() {
+  const top = margin.getBoundingClientRect().top; let floor = 0;
+  spans.forEach((s, i) => {
+    const r = s.getClientRects()[0]; if (!r) return;
+    const y = Math.max(r.top - top - 1, floor);
+    cues[i].style.top = y + 'px'; floor = y + 26;
+  });
+}
+spans.forEach((s, i) => {
+  s.onclick = () => show(i, true);
+  s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i, true); } };
+});
+show(1);
+place(); addEventListener('resize', place); document.fonts.ready.then(place);
+
+const links = [...document.querySelectorAll('nav a')];
+const marks = links.map(a => document.querySelector(a.getAttribute('href')));
+function spy() { let k = 0; marks.forEach((m, i) => { if (m.getBoundingClientRect().top < 140) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); }
+addEventListener('scroll', spy, {passive:true}); spy();
+
 const v = document.getElementById('demo');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const manual = () => { v.controls = true; };
-if (still) manual(); else v.play().catch(manual);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) manual(); else v.play().catch(manual);
 v.addEventListener('click', () => { if (!v.controls) { v.paused ? v.play() : v.pause(); } });
 </script>
 </body>
