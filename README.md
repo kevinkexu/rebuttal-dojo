@@ -72,16 +72,16 @@ Open http://localhost:8501. The built front end is committed in `web/dist/`, so 
 
 Test reviews come from ICLR 2026 and NeurIPS 2026, newer than every precedent in the library. All values are in percent.
 
-| Task and metric | Method | ICLR 2026 | NeurIPS 2026 |
+| Task | Method | ICLR | NeurIPS |
 |:---|:---|---:|---:|
-| Precedent retrieval, nDCG@5 | BM25 | 66.7 | 66.9 |
+| Retrieval | BM25 | 66.7 | 66.9 |
 | | BGE-M3 | 72.4 | 70.7 |
 | | **Rebuttal Dojo** | **75.5** | **75.2** |
-| Response verification, accuracy | Direct prompting, zero-shot | 73.6 | 74.8 |
-| | Direct prompting, 3-shot | 72.6 | 72.6 |
+| Verification | Zero-shot prompt | 73.6 | 74.8 |
+| | 3-shot prompt | 72.6 | 72.6 |
 | | **Rebuttal Dojo** | **75.2** | **76.0** |
 
-Response verification is scored on 2,153 concerns.
+Precedent retrieval is scored by nDCG@5, and response verification by accuracy on 2,153 concerns.
 
 ## Reproduce the experiments
 
