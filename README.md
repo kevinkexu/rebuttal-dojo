@@ -46,11 +46,16 @@ A run with DeepSeek-V4.1-Flash takes about 9 seconds and costs about a tenth of 
 git clone https://github.com/kevinkexu/rebuttal-dojo.git
 cd rebuttal-dojo
 pip install -r requirements.txt
-hf download xxxxxxk/rebuttal-dojo --repo-type dataset --local-dir exp   # about 1.1 GB
 
-python dojo/retr_server.py --port 8765 &                                # retrieval service
+# the precedent library, about 1.1 GB
+hf download xxxxxxk/rebuttal-dojo --repo-type dataset --local-dir exp
+
+# the retrieval service
+python dojo/retr_server.py --port 8765 &
+
+# the web app, with any provider's key or a local model
 cp dojo/presets.example.json dojo/presets.json
-export OPENROUTER_API_KEY=...                                           # or any other provider, or a local model
+export OPENROUTER_API_KEY=...
 RD_RETR_URL=http://127.0.0.1:8765 python dojo/server.py --port 8501
 ```
 
