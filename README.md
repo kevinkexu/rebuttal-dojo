@@ -5,11 +5,12 @@
 <h1 align="center">Rebuttal Dojo</h1>
 
 <p align="center">
-  <b>Rehearse your rebuttal before the reviewers read it.</b><br>
-  Real precedents from 24,287 accepted papers, simulated reviewers, and a check of every concern.
+  <b>An interactive agentic system for precedent-grounded rebuttal verification.</b><br>
+  Rehearse your rebuttal before the reviewers read it, with real precedents from 24,287 accepted papers.
 </p>
 
 <p align="center">
+  <a href="https://kevinkexu.github.io/rebuttal-dojo/"><img src="https://img.shields.io/badge/Project-Page-5b4ce6?style=for-the-badge&logo=githubpages&logoColor=white" alt="Project page"></a>
   <a href="https://xxxxxxk-rebuttal-dojo.hf.space"><img src="https://img.shields.io/badge/Demo-Hugging%20Face%20Space-ffb000?style=for-the-badge&logo=huggingface&logoColor=white" alt="Online demo"></a>
   <a href="https://huggingface.co/datasets/xxxxxxk/rebuttal-dojo"><img src="https://img.shields.io/badge/Dataset-365k%20precedents-4f6bed?style=for-the-badge&logo=huggingface&logoColor=white" alt="Dataset"></a>
   <img src="https://img.shields.io/badge/Paper-coming%20soon-9aa3b2?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper coming soon">
@@ -17,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/demo.png" width="960" alt="A review and a draft on the left, the response check, similar rebuttals and simulated reviewers on the right">
+  <img src="docs/assets/poster.jpg" width="960" alt="A review and a draft on the left, response verification and precedents on the right">
 </p>
 
 Paste a reviewer's comment and your draft reply. Rebuttal Dojo shows how other authors answered similar concerns, how the reviewers responded to them, and what your draft has not answered yet. It never writes the reply for you.
@@ -26,18 +27,19 @@ Paste a reviewer's comment and your draft reply. Rebuttal Dojo shows how other a
 
 | | |
 |---|---|
-| **Concerns** | The review is split into its separate concerns, each highlighted in the text. |
-| **Similar rebuttals** | For each concern, how authors of accepted papers answered a similar one, and whether the reviewer raised the score. |
-| **Simulated reviewers** | Three reviewer personas and an area chair react to your draft. |
-| **Response check** | Each concern is marked addressed, partial or unaddressed, with the sentence of your draft that answers it. |
-| **Gaps** | What is still missing. Revise the draft and compare the versions. |
+| **Concern Extraction** | The review is split into its separate concerns, each highlighted in the text. |
+| **Precedent Retrieval** | For each concern, how authors of accepted papers answered a similar one, and whether the reviewer raised the score. |
+| **Response Verification** | Each concern is marked addressed, partial or unaddressed, with the sentence of your draft that answers it. |
+| **Coverage gaps** | What is still missing. Revise the draft and compare the versions. |
+| **Multi-Agent Review Simulation** | Rigor, responsiveness and contribution reviewers react to your draft, and a meta-reviewer sums up. |
 
 ```mermaid
 flowchart LR
-  R[Review] --> P[Concern parsing] --> S[Similar rebuttals] --> V[Simulated reviewers]
-  D[Your draft] --> V --> C[Response check] --> G[Gaps]
-  L[(365,776 precedents)] --> S
-  G -. revise .-> D
+  R[Review] --> E[Concern Extraction] --> P[Precedent Retrieval]
+  P --> V[Response Verification] --> S[Review Simulation]
+  D[Your draft] --> V
+  L[(365,776 precedents)] --> P
+  V -. revise .-> D
 ```
 
 ## Try it online
@@ -77,8 +79,8 @@ The evaluation sets and the judge labels are in the [dataset](https://huggingfac
 | `dojo/prep_index.py`, `prep_test.py`, `postprep.py` | Build the library and the time-split test sets from public OpenReview discussions |
 | `dojo/retrieve.py` | BM25, BGE-M3, rank fusion and cross-encoder reranking |
 | `dojo/judge.py`, `metrics.py` | Relevance judging and metrics |
-| `dojo/judge_check.py`, `check_baselines.py` | Evaluation of the response check |
-| `dojo/agents.py`, `predict.py` | Reviewer personas, area chair and prediction setups |
+| `dojo/judge_check.py`, `check_baselines.py` | Evaluation of response verification |
+| `dojo/agents.py`, `predict.py` | Reviewer agents, meta-reviewer and prediction setups |
 | `dojo/train_encoder.py`, `baselines2.py` | Supervised baselines |
 | `dojo/eval_steps.py`, `sens2.py` | Single pipeline steps and sensitivity to the draft |
 

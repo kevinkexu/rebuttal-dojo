@@ -210,7 +210,7 @@ export function TurnView({ t, onRetry, onEdit, onFixKey, split, editor, versions
         {chev(panelOpen, 14)}
       </button>
       <Disc open={panelOpen}><div className="px-[1.4rem] pb-4">
-        {t.ac?.verdict && <p className="mt-0 mb-3 text-[0.9375rem] leading-relaxed">{t.ac.verdict}</p>}
+        {t.ac?.verdict && <div className="mb-3"><div className="meta-h text-[0.8125rem] font-semibold">{tt('metaReview')}</div><p className="mt-1 mb-0 text-[0.9375rem] leading-relaxed">{t.ac.verdict}</p></div>}
         {t.panel ? Object.entries(t.panel).map(([k, v]: any) => {
           const full = v.reaction || '', short = shorten(full, 190), can = short !== full.trim(), op = !!openQ[k]
           return <div key={k} className="border-t border-line py-3">
