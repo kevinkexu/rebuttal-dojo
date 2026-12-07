@@ -1,0 +1,4 @@
+[
+ {"name": "DeepSeek-V4.1-Flash", "group": "API", "backend": "deepseek",
+  "visitor": {"base_url": "https://openrouter.ai/api/v1", "model": "deepseek/deepseek-v4.1-flash", "extra": {"provider": {"sort": "price"}, "reasoning": {"enabled": false}}}}
+]

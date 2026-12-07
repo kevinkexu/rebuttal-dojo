@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+data/
+results/
+preds/
+llm_cache/
+judge/
+*.npy
+*.jsonl
+*.env
+.env
+web/node_modules/
+exp
