@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  Paste a review and your draft reply. See how authors of accepted papers answered the same concerns,<br>
+  Paste a review and your draft reply. See how authors of accepted papers answered the same concerns,
   and what your draft has not answered yet. It never writes the reply for you.
 </p>
 
@@ -14,7 +14,7 @@
   <a href="https://kevinkexu.github.io/rebuttal-dojo/"><b>Project page</b></a> &nbsp;·&nbsp;
   <a href="https://xxxxxxk-rebuttal-dojo.hf.space"><b>Live demo</b></a> &nbsp;·&nbsp;
   <a href="https://huggingface.co/datasets/xxxxxxk/rebuttal-dojo"><b>Dataset</b></a> &nbsp;·&nbsp;
-  Paper (coming soon)
+  Paper&nbsp;(coming&nbsp;soon)
 </p>
 
 <p align="center">
@@ -24,7 +24,10 @@
 ## How it works
 
 <p align="center">
-  <img src="assets/system.png" width="100%" alt="Concern extraction, precedent retrieval, response verification and multi-agent review simulation on one sample review">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/system_dark.png">
+    <img src="assets/system.png" width="100%" alt="Concern extraction, precedent retrieval, response verification and multi-agent review simulation on one sample review">
+  </picture>
 </p>
 
 1. **Concern Extraction.** The review is decomposed into atomic concerns, each tied to the exact words that state it.
@@ -69,17 +72,16 @@ Open http://localhost:8501. The built front end is committed in `web/dist/`, so 
 
 Test reviews come from ICLR 2026 and NeurIPS 2026, newer than every precedent in the library. All values are in percent.
 
-| Precedent retrieval, nDCG@5 | ICLR 2026 | NeurIPS 2026 |
-|:---|---:|---:|
-| BM25 | 66.7 | 66.9 |
-| BGE-M3 | 72.4 | 70.7 |
-| **Rebuttal Dojo** | **75.5** | **75.2** |
+| Task and metric | Method | ICLR 2026 | NeurIPS 2026 |
+|:---|:---|---:|---:|
+| Precedent retrieval, nDCG@5 | BM25 | 66.7 | 66.9 |
+| | BGE-M3 | 72.4 | 70.7 |
+| | **Rebuttal Dojo** | **75.5** | **75.2** |
+| Response verification, accuracy | Direct prompting, zero-shot | 73.6 | 74.8 |
+| | Direct prompting, 3-shot | 72.6 | 72.6 |
+| | **Rebuttal Dojo** | **75.2** | **76.0** |
 
-| Response verification, accuracy on 2,153 concerns | ICLR 2026 | NeurIPS 2026 |
-|:---|---:|---:|
-| Direct prompting, zero-shot | 73.6 | 74.8 |
-| Direct prompting, 3-shot | 72.6 | 72.6 |
-| **Rebuttal Dojo** | **75.2** | **76.0** |
+Response verification is scored on 2,153 concerns.
 
 ## Reproduce the experiments
 
@@ -99,21 +101,15 @@ The judge in `judge_check.py` and `eval_steps.py` was called through a local Cod
 
 ## Repository layout
 
-```
-dojo/          the system: web server, pipeline stages, retrieval, model access
-web/           React front end, with the built page in web/dist
-experiments/   data preparation, evaluation and baselines
-deploy/        Hugging Face Space and dataset publishing
-docs/          the project page
-```
+- `dojo/` is the system: web server, pipeline stages, retrieval and model access.
+- `web/` is the React front end, with the built page in `web/dist/`.
+- `experiments/` holds data preparation, evaluation and baselines.
+- `deploy/` publishes the Hugging Face Space and dataset.
+- `docs/` is the project page.
 
 ## Responsible use
 
 Rebuttal Dojo is a practice tool. Simulated reactions are not predictions of what your reviewers or area chair will decide. Check your venue's policy before sending review text to a model provider, and use a local model if it must stay on your machine.
-
-## Citation
-
-The paper is coming soon. A BibTeX entry will be added here.
 
 ## License
 
