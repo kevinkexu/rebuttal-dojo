@@ -4,9 +4,9 @@ For every review in T1+T2 the true author reply is replaced by a series of const
 (an LLM rates 10 dimensions of review + reply, a logistic regression maps them to P(raise)). The metric is the paired one: within the same
 review, P[f(true reply) > f(replacement)] (ties count one half), the mean difference in P(raise), and a paper-clustered bootstrap CI.
 
-  python sens.py build  [--n N]   write the replacement replies (paraphrase calls to the LLM)
-  python sens.py rate   [--workers 32]   rate every (review, reply) pair on the 10 dimensions (cached)
-  python sens.py report           score with Rubric-LR, the negative and positive controls, write results
+  python sensitivity_score.py build  [--n N]   write the replacement replies (paraphrase calls to the LLM)
+  python sensitivity_score.py rate   [--workers 32]   rate every (review, reply) pair on the 10 dimensions (cached)
+  python sensitivity_score.py report           score with Rubric-LR, the negative and positive controls, write results
 
 Replacements (method: constructed, direction known):
   true        the authors' real reply (reference)
@@ -21,14 +21,13 @@ Replacements (method: constructed, direction known):
 """
 import os, sys, re, json, math, random, argparse, collections
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import chat, chat_many, parse_json, ROOT, REPLY_MAX, REVIEW_MAX
-from baselines2 import LLM_SYS, DIMS, load_jsonl
+from score_baselines import load_jsonl
+from rubric import DIMS, LLM_SYS, REPLY_DIMS, logit, sig
 
 OUT = os.path.join(ROOT, "sens"); os.makedirs(OUT, exist_ok=True)
-M = json.load(open(os.path.join(os.path.dirname(__file__), "rubric_lr.json")))
 BACKEND = os.environ.get("SENS_BACKEND", "qwen4max")
-REPLY_DIMS = {"resolved_by_reply", "new_evidence_in_reply", "promises_without_evidence", "reply_defensive_tone", "reply_addresses_all_concerns", "reply_concedes_limits"}
 BOILER = ("We sincerely thank the reviewer for the careful reading and for the constructive and valuable feedback. We have taken every comment seriously and will revise "
           "the paper accordingly. We appreciate the reviewer's time and effort and hope that our response addresses the concerns that were raised. ")
 CONDS = ["true", "empty", "boiler", "other_rev", "other_paper", "shuffle", "trunc25", "para", "rerun"]
@@ -86,12 +85,6 @@ def rate(workers=32):
         if d and all(isinstance(d.get(q), (int, float)) for q in DIMS): rt[f"{tid}|{k}"] = [float(d[q]) for q in DIMS]
     json.dump(rt, open(os.path.join(OUT, "ratings.json"), "w")); print("rated", len(rt), "of", len(jobs))
 
-def logit(v, only=None):
-    z = [(x - m) / s for x, m, s in zip(v, M["mean"], M["scale"])]
-    use = [c * zz if (only is None or d in only) else 0.0 for c, zz, d in zip(M["coef"], z, DIMS)]
-    return M["intercept"] + sum(use)
-
-def sig(x): return 1 / (1 + math.exp(-x))
 EVID = re.compile(r"\d|\b(added|new experiment|additional experiment|we ran|we conducted|results show|ablation|table|figure)\b", re.I)
 
 def report():

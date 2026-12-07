@@ -8,7 +8,7 @@ Concerns are the ones in judge_check/pool.json, with the type and span the parse
 """
 import os, sys, re, json, random, argparse
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import ROOT, parse_json, _cache, _key
 from judge_check import codex_astra, load_jsonl
 

@@ -1,4 +1,4 @@
-"""Shared helpers for Rebuttal Dojo data prep and evaluation (runs in WSL)."""
+"""Shared helpers for Rebuttal Dojo data prep and evaluation."""
 import os, json, re, random, collections
 from huggingface_hub import hf_hub_download
 

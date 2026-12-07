@@ -8,7 +8,7 @@ All candidates use the class definitions of check_baselines.DEFS.
 import os, sys, json, random, argparse
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import chat, parse_json, ROOT
 from check_baselines import ask, DEFS, STATUS
 from judge_check import J_SYS, codex_astra, kappa, f1, ORD, load_jsonl
@@ -20,7 +20,7 @@ BK = "local:Qwen/Qwen4-35B-A3B"
 QUOTE_SYS = ("You are given one concern from a peer review and the authors' reply. First copy, word for word, the passage of the reply that answers the concern best "
              "(an empty string if there is none). Then decide whether the reply answers the concern. " + DEFS +
              " Reply with JSON only: {\"quote\": \"...\", \"status\": \"resolved\" or \"partial\" or \"unresolved\"}.")
-from outlook2 import CHECK_SYS as PARTS_SYS
+from diagnose import CHECK_SYS as PARTS_SYS
 BATCH_SYS = ("You are given the numbered concerns of one peer review and the authors' reply. For every concern copy, word for word, the passage of the reply that answers it best "
              "(an empty string if there is none), then decide whether the reply answers the concern. " + DEFS +
              " Judge each concern on its own. Reply with JSON only: {\"checks\": [{\"concern\": <number>, \"quote\": \"...\", \"status\": \"resolved\" or \"partial\" or \"unresolved\"}]}.")

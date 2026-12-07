@@ -14,10 +14,15 @@ import os, sys, re, json
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(__file__))
 from llm import chat, parse_json, REPLY_MAX, REVIEW_MAX
-from baselines2 import LLM_SYS, DIMS
+from rubric import DIMS, LLM_SYS, REPLY_DIMS, logit, sig
 import rubric
-from check_baselines import DEFS, STATUS
 from quotes import found
+
+STATUS = ("resolved", "partial", "unresolved")
+DEFS = ("`resolved`: a specific answer, a new result or concrete evidence; pointing to specific material already in the paper counts. "
+        "`partial`: answers only part of the concern, or makes a claim without evidence. "
+        "`unresolved`: no answer, or only thanks, promises or restating. "
+        "Politeness, length, confident tone and promises such as 'we will add' are not answers.")
 
 BOILER = ("We sincerely thank the reviewer for the careful reading and for the constructive and valuable feedback. We have taken every comment seriously and will revise "
           "the paper accordingly. We appreciate the reviewer's time and effort and hope that our response addresses the concerns that were raised.")
@@ -37,7 +42,6 @@ def _norm(s): return re.sub(r"\s+", " ", s).strip().lower()
 
 def prior(backend, review):
     """O1: P(raise) from the review-side dimensions only (the draft slot of the rating prompt is left empty)."""
-    from sens import logit, sig, REPLY_DIMS
     d = parse_json(chat(backend, [{"role": "system", "content": LLM_SYS}, {"role": "user", "content": f"=== Initial review ===\n{review[:REVIEW_MAX]}\n\n=== Authors' reply ===\n\n\nReturn the JSON now."}], max_tokens=200)) or {}
     if not all(isinstance(d.get(k), (int, float)) for k in DIMS): return None
     p = sig(logit([float(d[k]) for k in DIMS], set(DIMS) - REPLY_DIMS))

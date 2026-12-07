@@ -5,14 +5,14 @@ L2 logistic regression with balanced class weights on standardised inputs. Label
 What differs here: the paper prints labels only, so the prompt is ours; the rater is our
 backend, not Gemini Flash 3.0; the input stops before the reviewer's first reply (theirs includes later follow-ups); and their score and
 timing inputs are left out, keeping reply length and feature count.
-  python louis44.py run --backend local:Qwen/Qwen4-35B-A3B --workers 48
+  python louis_features.py run --backend local:Qwen/Qwen4-35B-A3B --workers 48
 """
 import os, sys, json, math, random, argparse, hashlib
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import roc_auc_score
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import chat_many, parse_json, ROOT, REPLY_MAX, REVIEW_MAX
 
 DATA = os.path.join(ROOT, "data"); PRED = os.path.join(ROOT, "preds"); FD = os.path.join(ROOT, "feats")

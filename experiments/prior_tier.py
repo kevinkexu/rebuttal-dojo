@@ -4,11 +4,11 @@
 import os, sys, json
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import ROOT
 from judge_check import load_jsonl
 from metrics import auroc
-import outlook2 as O
+import diagnose as O
 
 BK = "local:Qwen/Qwen4-35B-A3B"
 

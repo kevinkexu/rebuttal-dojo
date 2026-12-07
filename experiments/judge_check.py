@@ -8,7 +8,7 @@ The judge never sees a method's answer. The reviews of the human sample (--must)
 import os, sys, json, random, argparse, collections
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import ROOT, parse_json, REPLY_MAX
 from check_baselines import ask, DEFS, STATUS
 
@@ -21,7 +21,7 @@ J_SYS = ("You are an expert area chair. You are given the numbered concerns of o
 def load_jsonl(p): return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
 
 def build(a):
-    import pipeline as P, outlook2 as O
+    import pipeline as P, diagnose as O
     must = {x["g"] for x in json.load(open(a.must, encoding="utf-8"))} if a.must else set()
     rows = []
     for s in ("T1", "T2"):
@@ -41,7 +41,7 @@ def build(a):
 
 def recheck(a):
     """Only the checker changes: same reviews, same concerns, same baseline answers and judge labels. The first pool is kept beside it."""
-    import outlook2 as O, shutil
+    import diagnose as O, shutil
     path = os.path.join(OUT, "pool.json")
     if not os.path.exists(os.path.join(OUT, "pool_v1.json")): shutil.copy(path, os.path.join(OUT, "pool_v1.json"))
     d = json.load(open(path, encoding="utf-8"))
@@ -53,7 +53,7 @@ def recheck(a):
 def refresh(a):
     """The pool was built from replies cut at 7,000 characters. Same reviews and concerns, whole replies: all three methods are run again,
     and the judge labels of every review whose reply changed are dropped so that `judge` labels it again."""
-    import outlook2 as O
+    import diagnose as O
     path = os.path.join(OUT, "pool.json"); jpath = os.path.join(OUT, "judge.json")
     d = json.load(open(path, encoding="utf-8"))
     R = {r["tid"]: r for s in ("T1", "T2") for r in load_jsonl(os.path.join(ROOT, "data", f"test_{s}.jsonl"))}

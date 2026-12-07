@@ -1,17 +1,17 @@
-"""Same replacement ladder as sens.py, applied to the three-part diagnostic outlook (outlook2.py).
-  python sens2.py prep --n 400     analyst + retrieval for the first N reviews of pairs.json (needs the retrieval service)
-  python sens2.py run  --workers 32  O2 coverage and O3 pairwise wins for every replacement
-  python sens2.py report
+"""Same replacement ladder as sensitivity_score.py, applied to the three-part diagnostic outlook (diagnose.py).
+  python sensitivity.py prep --n 400     analyst + retrieval for the first N reviews of pairs.json (needs the retrieval service)
+  python sensitivity.py run  --workers 32  O2 coverage and O3 pairwise wins for every replacement
+  python sensitivity.py report
 Scalars compared within a review: coverage (O2), win vs courtesy reply (O3a), win vs a real raised precedent (O3b). The prior (O1) does not take the draft as input.
 """
 import os, sys, json, argparse, collections
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import ROOT, chat_many, REPLY_MAX
 import pipeline as P
-import outlook2 as O
-from sens import OUT, CONDS, BACKEND, paraphrase
+import diagnose as O
+from sensitivity_score import OUT, CONDS, BACKEND, paraphrase
 
 def prep(n, workers):
     pairs = json.load(open(os.path.join(OUT, "pairs.json")))[:n]
@@ -23,7 +23,7 @@ def prep(n, workers):
     print("prepared", len(res), "reviews; with raised-precedent reference:", sum("raised_precedent" in r["refs"] for r in res), "mean concerns", np.mean([len(r["concerns"]) for r in res]))
 
 def load_pairs(workers=32):
-    """pairs.json with the paraphrase rebuilt from the whole reply: sens.py paraphrases only the first 4000 characters, which is all
+    """pairs.json with the paraphrase rebuilt from the whole reply: sensitivity_score.py paraphrases only the first 4000 characters, which is all
     the Rubric-LR reads, but the checks here read 12000, so that paraphrase would be a shorter reply rather than the same one."""
     pairs = json.load(open(os.path.join(OUT, "pairs.json"))); ids = [r["tid"] for r in json.load(open(os.path.join(OUT, "prep2.json")))]
     by = {o["tid"]: o for o in pairs}

@@ -7,7 +7,7 @@ TREC-style pooling: top-5 of every method are merged, de-duplicated, shuffled an
 """
 import os, sys, json, random, argparse, collections, re
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import chat_many, parse_json, ROOT
 
 DATA = os.path.join(ROOT, "data"); RES = os.path.join(ROOT, "results"); JD = os.path.join(ROOT, "judge"); os.makedirs(JD, exist_ok=True)

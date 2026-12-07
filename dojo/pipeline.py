@@ -205,9 +205,9 @@ def _outlook_rubric(backend, review, draft, concerns=None, precs=None, **p): ret
 @R.register("outlook", "none", "No score outlook.")
 def _outlook_none(backend, review, draft, concerns=None, precs=None, **p): return None
 
-@R.register("outlook", "diagnostic", "Three parts instead of one number: prior from the review alone, per-concern check of the draft with quotes, pairwise comparison of the draft with reference replies (outlook2.py).")
+@R.register("outlook", "diagnostic", "Three parts instead of one number: prior from the review alone, per-concern check of the draft with quotes, pairwise comparison of the draft with reference replies (diagnose.py).")
 def _outlook_diag(backend, review, draft, concerns=None, precs=None, previous=None, **p):
-    import outlook2; return outlook2.diagnostic(backend, review, draft, concerns or [], precs or [], previous)
+    import diagnose; return diagnose.diagnostic(backend, review, draft, concerns or [], precs or [], previous)
 
 
 def stream(backend, label, review, draft, k=None, cfg=None, previous=None):

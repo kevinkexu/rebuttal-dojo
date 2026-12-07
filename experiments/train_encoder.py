@@ -10,7 +10,7 @@ ap.add_argument("--model", default="microsoft/deberta-v3-base"); ap.add_argument
 ap.add_argument("--max-len", type=int, default=512); ap.add_argument("--epochs", type=int, default=4); ap.add_argument("--bs", type=int, default=16)
 ap.add_argument("--lr", type=float, default=2e-5); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--tag", default=None)
 a = ap.parse_args()
-ROOT = os.environ.get("DOJO_ROOT", os.path.expanduser("~/projects/rebuttal-dojo/exp")); DATA = os.path.join(ROOT, "data"); PRED = os.path.join(ROOT, "preds"); os.makedirs(PRED, exist_ok=True)
+ROOT = os.environ.get("DOJO_ROOT") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "exp"); DATA = os.path.join(ROOT, "data"); PRED = os.path.join(ROOT, "preds"); os.makedirs(PRED, exist_ok=True)
 tag = a.tag or (a.model.split("/")[-1] + "_" + a.inp)
 random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
 def load(n): return [json.loads(l) for l in open(os.path.join(DATA, f"test_{n}.jsonl"), encoding="utf-8") if l.strip()]

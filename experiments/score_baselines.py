@@ -5,12 +5,13 @@
   llmfeat   an LLM (Qwen4-Max) rates each review/reply pair on 10 dimensions, logistic regression on the ratings; the LLM is a measurement
             tool only, as in arXiv 2606.22166, and the classifier is trained on TRAIN
   llmfeat+arg  both feature sets
-Stages: python baselines2.py llm --backend qwen4max   (ratings, cached)     python baselines2.py fit   (writes preds/<set>__baseline__<name>.jsonl)
+Stages: python score_baselines.py llm --backend qwen4max   (ratings, cached)     python score_baselines.py fit   (writes preds/<set>__baseline__<name>.jsonl)
 """
 import os, sys, re, json, argparse, math, collections
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import chat_many, parse_json, ROOT, REPLY_MAX, REVIEW_MAX
+from rubric import DIMS, LLM_SYS
 
 DATA = os.path.join(ROOT, "data"); PRED = os.path.join(ROOT, "preds"); FD = os.path.join(ROOT, "feats"); os.makedirs(FD, exist_ok=True)
 SETS = ["TRAIN", "DEV", "T1", "T2"]
@@ -18,14 +19,6 @@ def load_jsonl(p): return [json.loads(l) for l in open(p, encoding="utf-8") if l
 TOK = re.compile(r"[a-z0-9]+")
 def toks(s): return TOK.findall(s.lower())
 def cnt(pat, s): return len(re.findall(pat, s, re.I))
-
-DIMS = ["concern_severity", "resolved_by_reply", "new_evidence_in_reply", "promises_without_evidence", "reply_defensive_tone",
-        "reviewer_open_to_change", "reviewer_borderline_stance", "number_of_distinct_concerns", "reply_addresses_all_concerns", "reply_concedes_limits"]
-LLM_SYS = ("You measure features of a peer-review exchange. You are given a reviewer's initial review and the authors' reply. Rate each dimension as an integer "
-           "from 1 (very low or none) to 5 (very high), and answer only with JSON using exactly these keys: " + ", ".join(DIMS) +
-           ". concern_severity: how serious the reviewer's main criticisms are. resolved_by_reply: how well the reply resolves them. new_evidence_in_reply: new experiments, numbers or proofs in the reply. "
-           "promises_without_evidence: promises such as 'we will add' without evidence. reply_defensive_tone: how defensive or dismissive the reply is. reviewer_open_to_change: how much the review's language suggests the reviewer can be moved. "
-           "reviewer_borderline_stance: 5 if the review reads as borderline, 1 if strongly negative or strongly positive. number_of_distinct_concerns: count, capped at 5. reply_addresses_all_concerns: share of concerns the reply answers. reply_concedes_limits: honest acknowledgement of limitations.")
 
 def hand(r, idf=None):
     rv, rp = r["review_text"], r["author_response"]; a, b = toks(rv), toks(rp)

@@ -5,7 +5,7 @@ A row is only written when every model call behind it succeeded and parsed (so a
 fingerprint of backend model, prompts, thinking flag and retrieval query field, and a changed fingerprint recomputes the row.
 """
 import os, sys, json, argparse, random, collections, time, hashlib
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dojo"))
 from llm import chat_many, parse_json, ROOT, model_id, safe_backend
 from agents import reviewer_messages, ac_messages, prob, PERSONAS
 from retrieve import dup_papers
@@ -31,7 +31,7 @@ CONFIGS = {  # name -> (setting, retriever or None, with_outcome, mode)
 }
 
 def fingerprint(backend, think, cname):
-    src = open(os.path.join(os.path.dirname(__file__), "agents.py"), encoding="utf-8").read()
+    src = open(os.path.join(os.path.dirname(__file__), "..", "dojo", "agents.py"), encoding="utf-8").read()
     return hashlib.sha256(json.dumps([backend, model_id(backend), int(think), QF, K_PREC, cname, src]).encode()).hexdigest()[:16]
 
 def preflight(a, tests_by_set):

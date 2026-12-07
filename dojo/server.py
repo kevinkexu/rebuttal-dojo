@@ -12,7 +12,7 @@ from examples import EXAMPLES
 
 REG = M.Registry()
 _DIST = os.path.join(os.path.dirname(__file__), "..", "web", "dist")
-WEB = os.environ.get("RD_WEB") or _DIST if os.path.isfile(os.path.join(_DIST, "index.html")) else os.path.join(os.path.dirname(__file__), "web")  # React build if present, else the single-file page
+WEB = os.environ.get("RD_WEB") or _DIST   # the built front end, committed in web/dist
 MIME = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".woff2": "font/woff2", ".ico": "image/x-icon"}
 
 TOKEN = os.environ.get("RD_TOKEN", "")
