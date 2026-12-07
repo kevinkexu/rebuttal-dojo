@@ -20,4 +20,10 @@ export function shorten(s: string, n: number) {
 }
 export const Sk = ({ n }: { n: number }) => <>{Array.from({ length: n }, (_, i) => <span key={i} className="sk" style={{ width: [92, 78, 86, 64][i % 4] + '%' }} />)}</>
 export const uid = () => Math.random().toString(36).slice(2, 10)
-export const Logo = ({ s = 24, className = '' }: { s?: number; className?: string }) => <img src="/logo.png" alt="" width={s} height={s} className={className} style={{ width: s / 16 + 'rem', height: s / 16 + 'rem' }} draggable={false} />
+export const Logo = ({ s = 24, className = '' }: { s?: number; className?: string }) => {
+  const size = { width: s / 16 + 'rem', height: s / 16 + 'rem' }
+  return <>
+    <img src="/logo.png" alt="" width={s} height={s} className={className + ' dark:hidden'} style={size} draggable={false} />
+    <img src="/logo-dark.png" alt="" width={s} height={s} className={className + ' hidden dark:block'} style={size} draggable={false} />
+  </>
+}
