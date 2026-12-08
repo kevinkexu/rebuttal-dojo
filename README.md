@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>Ke Xu &nbsp; Yuxuan Huang &nbsp; Meng Fang</b><br>
+  <b><a href="https://kevinkexu.github.io">Ke Xu</a> &nbsp; Yuxuan Huang &nbsp; Meng Fang</b><br>
   University of Liverpool
 </p>
 
