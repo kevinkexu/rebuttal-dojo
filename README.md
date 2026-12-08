@@ -6,12 +6,18 @@
 </p>
 
 <p align="center">
+  <b>Ke Xu &nbsp; Yuxuan Huang &nbsp; Meng Fang</b><br>
+  University of Liverpool
+</p>
+
+<p align="center">
   Paste a review and your draft reply. See how authors of accepted papers answered the same concerns,
   and what your draft has not answered yet. It never writes the reply for you.
 </p>
 
 <p align="center">
   <a href="https://kevinkexu.github.io/rebuttal-dojo/"><b>Project page</b></a> &nbsp;·&nbsp;
+  <a href="https://kevinkexu.github.io/rebuttal-dojo/#video"><b>2-minute video</b></a> &nbsp;·&nbsp;
   <a href="https://xxxxxxk-rebuttal-dojo.hf.space"><b>Live demo</b></a> &nbsp;·&nbsp;
   <a href="https://huggingface.co/datasets/xxxxxxk/rebuttal-dojo"><b>Dataset</b></a> &nbsp;·&nbsp;
   Paper&nbsp;(coming&nbsp;soon)

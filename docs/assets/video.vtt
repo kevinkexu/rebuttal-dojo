@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:04.080
+A few days before the
+deadline, a reviewer writes:
+
+2
+00:00:04.100 --> 00:00:07.680
+your comparison omits
+recent strong baselines.
+
+3
+00:00:07.700 --> 00:00:09.920
+How did other authors answer this?
+
+4
+00:00:09.940 --> 00:00:11.393
+And did it work?
+
+5
+00:00:12.143 --> 00:00:14.397
+This is Rebuttal Dojo.
+
+6
+00:00:14.947 --> 00:00:20.000
+One review hides several concerns,
+and each one needs its own answer.
+
+7
+00:00:20.350 --> 00:00:25.130
+We indexed over three hundred and sixty
+thousand concern and reply pairs from
+
+8
+00:00:25.150 --> 00:00:29.983
+accepted papers, with how the authors
+replied, and whether the score went up.
+
+9
+00:00:30.333 --> 00:00:36.533
+Rebuttal Dojo extracts the concerns,
+retrieves precedents, verifies your draft,
+
+10
+00:00:36.553 --> 00:00:38.627
+and simulates the reviewers.
+
+11
+00:00:38.977 --> 00:00:40.797
+Here is the running system.
+
+12
+00:00:40.817 --> 00:00:43.277
+Paste a review and your draft.
+
+13
+00:00:43.297 --> 00:00:48.557
+Four concerns appear, each with five
+precedents: what the authors replied,
+
+14
+00:00:48.577 --> 00:00:50.610
+and what the reviewer did next.
+
+15
+00:00:50.960 --> 00:00:53.540
+Then every concern is checked.
+
+16
+00:00:53.560 --> 00:00:57.620
+This draft adds two baselines,
+so that one is addressed.
+
+17
+00:00:57.640 --> 00:01:03.313
+The ablation, the seed variance and the
+notation are not, and each gap is named.
+
+18
+00:01:03.663 --> 00:01:07.083
+The authors add the
+ablation, and run it again.
+
+19
+00:01:07.103 --> 00:01:11.497
+Missing ablation turns green,
+and the open gaps stay visible.
+
+20
+00:01:12.347 --> 00:01:16.007
+Three simulated reviewers
+and a meta-reviewer react,
+
+21
+00:01:16.027 --> 00:01:18.960
+so you can rehearse before
+the real discussion.
+
+22
+00:01:19.510 --> 00:01:23.663
+It never reads your manuscript,
+and never writes your reply.
+
+23
+00:01:24.013 --> 00:01:25.733
+And you choose the model.
+
+24
+00:01:25.753 --> 00:01:31.973
+Any OpenAI-compatible endpoint
+works: OpenAI, OpenRouter, DeepSeek,
+
+25
+00:01:31.993 --> 00:01:35.287
+or your own vLLM or SGLang server.
+
+26
+00:01:37.637 --> 00:01:42.697
+On reviews from twenty twenty-six,
+fused retrieval ranks precedents best,
+
+27
+00:01:42.717 --> 00:01:46.737
+the verifier agrees with reference
+labels three times in four,
+
+28
+00:01:46.757 --> 00:01:51.490
+and its gaps land on unanswered
+concerns far more often than chance.
+
+29
+00:01:52.040 --> 00:01:54.020
+Try Rebuttal Dojo.
+
+30
+00:01:54.040 --> 00:01:57.173
+Know how it was answered,
+before you answer.
+
