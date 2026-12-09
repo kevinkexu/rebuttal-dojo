@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner_dark.png">
-    <img src="assets/banner_light.png" width="600" alt="Rebuttal Dojo: Precedent-Grounded Rebuttal Verification">
+    <img src="assets/banner_light.png" width="600" alt="Rebuttal Dojo: Verification and Rehearsal with 365K Real Reviewer Concerns">
   </picture>
 </p>
 

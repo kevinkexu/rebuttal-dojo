@@ -7,10 +7,10 @@ sdk: docker
 app_port: 7860
 pinned: false
 license: mit
-short_description: Rehearse your rebuttal against real review precedents
+short_description: Verification and rehearsal with 365K real reviewer concerns
 ---
 
-# Rebuttal Dojo
+# Rebuttal Dojo: Verification and Rehearsal with 365K Real Reviewer Concerns
 
 Paste a review and your draft reply. Rebuttal Dojo finds how authors answered similar concerns in accepted papers, lets simulated reviewers react, and shows what your draft has not answered yet. It never writes your reply.
 
