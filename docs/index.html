@@ -117,6 +117,13 @@ footer p{margin-bottom:8px}
   .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .scroll img,.scroll video{width:640px;max-width:none}
 }
+.thread{margin-top:26px}.thread .lead{margin-bottom:12px}
+.lead a{color:#4a4842;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#4a484266}.lead a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.lead .arr{display:inline-block;font-size:.85em;margin-left:.15em;text-decoration:none;opacity:.7}
+.turn{display:grid;grid-template-columns:max-content 1fr;column-gap:20px;align-items:baseline;margin-bottom:13px}
+.turn .who{font:500 12.5px/1.4 var(--sans);color:var(--mut);min-width:60px}.turn.au .who{color:#4a4842}
+.turn.rv .say{color:var(--mut)}.turn em{color:var(--mut);font-size:.95em}
+@media (max-width:900px){.turn{grid-template-columns:1fr;row-gap:2px}.thread{margin-top:24px}.turn{margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -275,10 +282,12 @@ function show(i, user) {
   const c = C[i];
   note.className = 'note ' + c.k;
   const p1 = el('p'); p1.append(el('span', 'label', c.first), c.text);
-  const p2 = el('p'); p2.append(el('span', 'label', 'How another paper answered a similar concern'), el('i', '', c.concern), c.reply);
-  const p3 = el('p', 'src'); const a = el('a', '', 'Read the discussion on OpenReview'); a.href = 'https://openreview.net/forum?id=' + c.id;
-  p3.append(c.venue + ', summarised. ' + c.out + ' ', a);
-  note.replaceChildren(el('h3', '', c.head), p1, p2, p3);
+  const t = el('div', 'thread');
+  const hd = el('div', 'label lead'); const a = el('a', '', c.venue); a.href = 'https://openreview.net/forum?id=' + c.id; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Read the discussion on OpenReview';
+  a.append(el('span', 'arr', '↗')); hd.append('From an accepted paper at ', a); t.append(hd);
+  const turn = (who, txt, cls, tail) => { const d = el('div', 'turn ' + cls); const s = el('span', 'say', txt); if (tail) s.append(' ', el('em', '', tail)); d.append(el('span', 'who', who), s); t.append(d); };
+  turn('Reviewer', c.concern, 'rv'); turn('Authors', c.reply, 'au', c.out.startsWith('The reviewer') ? 'The reviewer then raised the score.' : '');
+  note.replaceChildren(el('h3', '', c.head), p1, t);
   spans.forEach((s, j) => s.classList.toggle('on', j === i));
   cues.forEach((s, j) => s.classList.toggle('on', j === i));
   if (user) note.scrollIntoView({behavior:'smooth', block:'nearest'});
