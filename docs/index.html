@@ -81,7 +81,7 @@ sup{font:600 11px/0 var(--sans);color:var(--k);margin-left:1px}
 .note .label{display:block;margin-bottom:3px}
 .note i{display:block;color:var(--mut)}
 .note .src{font:13px/1.5 var(--sans);color:var(--mut)}
-.verdict{margin-top:22px;font-size:16px;line-height:1.6;color:var(--mut);font-style:italic}
+.sim{margin-top:30px;margin-bottom:6px}.verdict{margin-top:0;font-size:16.5px;line-height:1.6;color:var(--mut)}
 .how{margin-top:14px;font:13px/1.5 var(--sans);color:var(--mut)}
 
 figure{margin:34px 0 10px}
@@ -120,10 +120,14 @@ footer p{margin-bottom:8px}
 .thread{margin-top:26px}.thread .lead{margin-bottom:12px}
 .lead a{color:#4a4842;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#4a484266}.lead a:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .lead .arr{display:inline-block;font-size:.85em;margin-left:.15em;text-decoration:none;opacity:.7}
-.turn{display:grid;grid-template-columns:max-content 1fr;column-gap:20px;align-items:baseline;margin-bottom:13px}
+.turn{display:grid;grid-template-columns:100px 1fr;column-gap:20px;align-items:baseline;margin-bottom:13px}
 .turn .who{font:500 12.5px/1.4 var(--sans);color:var(--mut);min-width:60px}.turn.au .who{color:#4a4842}
 .turn.rv .say{color:var(--mut)}.turn em{color:var(--mut);font-size:.95em}
 @media (max-width:900px){.turn{grid-template-columns:1fr;row-gap:2px}.thread{margin-top:24px}.turn{margin-bottom:14px}}
+.label.blk{display:flex;flex-wrap:wrap;column-gap:10px;align-items:baseline}.label.blk b{font-weight:500;color:var(--ink);font-size:13px}
+.verdictbox{margin-top:34px;padding-top:26px;border-top:1px solid #d6d2c9}.verdictbox .label{margin-bottom:8px}
+.lead2{font-size:16.5px;line-height:1.55;margin-bottom:14px;color:var(--ink)}
+.verdictbox .turn .say{font-size:16px}
 </style>
 </head>
 <body>
@@ -168,15 +172,18 @@ footer p{margin-bottom:8px}
 <section class="mark" id="review" aria-label="A sample review marked up by Rebuttal Dojo">
   <div class="sheet">
     <h2>A marked-up review</h2>
-    <div class="label">The review. <span class="done" style="color:var(--done)">Green is answered</span>, <span class="open" style="color:var(--open)">red is still open</span>.</div>
+    <div class="label blk"><b>The review</b><span>Click an underlined concern. <span class="done" style="color:var(--done)">Green</span> is answered, <span class="open" style="color:var(--open)">red</span> is still open.</span></div>
     <p class="text" id="rtext">The paper proposes a retrieval-augmented agent for tool use and reports gains on three benchmarks. However, <span class="c done" tabindex="0" role="button">the comparison omits recent strong baselines such as ReAct with self-consistency and the fine-tuned variants from prior work, so it is hard to tell whether the improvement comes from the method or from the stronger backbone</span><sup class="done">1</sup>. <span class="c open" tabindex="0" role="button">The ablation does not isolate the retrieval depth k</span><sup class="open">2</sup>, and <span class="c open" tabindex="0" role="button">the reported gain of 0.8 points on the main benchmark is within the variance across seeds</span><sup class="open">3</sup>. Finally, <span class="c open" tabindex="0" role="button">the notation in Section 3 is hard to follow: the symbols for the memory state and the query are reused with different meanings, and Table 2 does not say which numbers are averages</span><sup class="open">4</sup>.</p>
     <div class="note open" id="note" aria-live="polite"></div>
     <div class="draft">
-      <div class="label">The draft reply</div>
+      <div class="label blk"><b>Your draft reply</b><span>Pasted in to check.</span></div>
       <p class="text" id="dtext">We thank the reviewer. <span class="answer">We have added the requested baselines: ReAct with self-consistency reaches 61.2 and the fine-tuned variant 63.5, versus 65.1 for our method under the same backbone.</span><sup class="done">1</sup> We will also fix the notation in Section 3 by renaming the memory state symbol, and we will state in the Table 2 caption that all numbers are averages over three runs.</p>
     </div>
-    <p class="verdict">Simulated review of this draft: the rigor reviewer holds, while the responsiveness and contribution reviewers soften. The meta-reviewer writes, “The rebuttal adds the requested baselines and commits to notation and table fixes, but still lacks a statistical test or variance analysis to show the 0.8-point gain exceeds seed noise.”</p>
-    <p class="how">A sample review and draft, with the output of one recorded run on DeepSeek-V4.1-Flash. Click an underlined concern.</p>
+    <div class="verdictbox">
+      <div class="label blk"><b>Simulated verdict</b></div>
+      <p class="lead2">The rigor reviewer holds, while the responsiveness and contribution reviewers soften.</p>
+      <div class="turn rv"><span class="who">Meta-reviewer</span><span class="say">“The rebuttal adds the requested baselines and commits to notation and table fixes, but still lacks a statistical test or variance analysis to show the 0.8-point gain exceeds seed noise.”</span></div>
+    </div>
   </div>
   <div class="margin" id="margin"></div>
 </section>
@@ -283,10 +290,10 @@ function show(i, user) {
   note.className = 'note ' + c.k;
   const p1 = el('p'); p1.append(el('span', 'label', c.first), c.text);
   const t = el('div', 'thread');
-  const hd = el('div', 'label lead'); const a = el('a', '', c.venue); a.href = 'https://openreview.net/forum?id=' + c.id; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Read the discussion on OpenReview';
-  a.append(el('span', 'arr', '↗')); hd.append('From an accepted paper at ', a); t.append(hd);
+  const hd = el('div', 'label lead'); const a = el('a', '', c.venue + ' paper'); a.href = 'https://openreview.net/forum?id=' + c.id; a.target = '_blank'; a.rel = 'noopener'; a.title = 'Read the discussion on OpenReview';
+  a.append(el('span', 'arr', '↗')); hd.append('Real exchange from an accepted ', a); t.append(hd);
   const turn = (who, txt, cls, tail) => { const d = el('div', 'turn ' + cls); const s = el('span', 'say', txt); if (tail) s.append(' ', el('em', '', tail)); d.append(el('span', 'who', who), s); t.append(d); };
-  turn('Reviewer', c.concern, 'rv'); turn('Authors', c.reply, 'au', c.out.startsWith('The reviewer') ? 'The reviewer then raised the score.' : '');
+  turn('Prior reviewer', c.concern, 'rv'); turn('Prior authors', c.reply, 'au', c.out.startsWith('The reviewer') ? 'The reviewer then raised the score.' : '');
   note.replaceChildren(el('h3', '', c.head), p1, t);
   spans.forEach((s, j) => s.classList.toggle('on', j === i));
   cues.forEach((s, j) => s.classList.toggle('on', j === i));
